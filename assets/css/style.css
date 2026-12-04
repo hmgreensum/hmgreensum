@@ -2830,3 +2830,28 @@ img { -webkit-user-select: none; user-select: none; }
 .map-place-link { display: block; text-decoration: none; cursor: pointer; }
 .map-place-link:hover strong { text-decoration: underline; }
 .map-place-link:focus-visible { outline: 2px solid #d81f27; outline-offset: -3px; }
+
+
+/* Mobile prose has explicit meaning-based breaks; desktop keeps its existing lines. */
+body .reading-copy br.mobile-prose-break,
+.point-copy br.mobile-prose-break { display: none; }
+@media (max-width: 760px) {
+  body .reading-copy br:not(.hero-desktop-break),
+  .point-copy br.mobile-prose-break { display: initial; }
+  body .reading-copy {
+    text-align: left;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.85;
+    letter-spacing: -0.15px;
+    text-wrap: pretty;
+  }
+  .intro-message .reading-copy,
+  .system-banner .reading-copy,
+  .feature-section > .reading-copy,
+  .all-in-one-block > .reading-copy {
+    max-width: 36ch;
+    margin-inline: auto;
+  }
+  .point-copy { text-wrap: pretty; }
+}
