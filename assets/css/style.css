@@ -2839,7 +2839,6 @@ body .reading-copy br.mobile-prose-break,
   body .reading-copy br:not(.hero-desktop-break),
   .point-copy br.mobile-prose-break { display: initial; }
   body .reading-copy {
-    text-align: left;
     word-break: keep-all;
     overflow-wrap: break-word;
     line-height: 1.85;
@@ -2854,4 +2853,11 @@ body .reading-copy br.mobile-prose-break,
     margin-inline: auto;
   }
   .point-copy { text-wrap: pretty; }
+}
+
+/* Give the specified interview lines room without shrinking their text. */
+@media (max-width: 760px) {
+  .interview-points { margin-inline: -12px; padding-inline: 20px; }
+  .interview-points li { gap: 10px; }
+  .interview-points .check-icon { width: 24px; height: 24px; flex-basis: 24px; }
 }
