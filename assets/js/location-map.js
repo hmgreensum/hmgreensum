@@ -13,7 +13,8 @@
   }
 
   window.navermap_authFailure = showError;
-  window.initGreensumMap = () => {
+  function initializeMap() {
+    if (map) return;
     clearTimeout(timer);
     try {
       const maps = window.naver.maps;
@@ -50,14 +51,17 @@
       showError();
       console.error("Naver map initialization failed", error);
     }
-  };
+  }
 
   function loadMap() {
     if (started) return;
     started = true;
     const script = document.createElement("script");
-    script.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=1is45gbc2j&callback=initGreensumMap";
+    script.src = "https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=1is45gbc2j";
     script.async = true;
+    // The SDK exports naver.maps after its internal callback can run.
+    // The load event waits until the complete SDK has been evaluated.
+    script.onload = initializeMap;
     script.onerror = showError;
     timer = setTimeout(showError, 20000);
     document.head.append(script);
