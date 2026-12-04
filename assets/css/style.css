@@ -2814,3 +2814,8 @@ img { -webkit-user-select: none; user-select: none; }
 @media (max-width: 360px) {
   .header-inner .brand span { font-size: 13.75px; }
 }
+
+/* Preserve the requested sentence break on mobile as well as desktop. */
+.system-banner > p:last-child br { display: initial; }
+.venn > div { font-weight: 700; }
+#faculty .photo-pair figure > img { object-fit: contain; }
