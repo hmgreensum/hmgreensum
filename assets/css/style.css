@@ -2806,6 +2806,7 @@ img { -webkit-user-select: none; user-select: none; }
   .site-header nav { gap: clamp(10px, 1.5vw, 16px); }
 }
 @media (max-width: 760px) {
+  .header-inner .brand-logo { width: clamp(112px, 36vw, 162px); }
   .header-inner .brand span { font-size: 15px; }
   .site-header nav a { font-size: 20px; min-height: 52px; line-height: 1.5; }
   .hero-description .hero-desktop-break { display: none; }
