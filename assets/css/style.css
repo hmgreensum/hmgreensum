@@ -2861,3 +2861,21 @@ body .reading-copy br.mobile-prose-break,
   .interview-points li { gap: 10px; }
   .interview-points .check-icon { width: 24px; height: 24px; flex-basis: 24px; }
 }
+
+/* Give every interview point the full text column, including Safari grid sizing. */
+@media (max-width: 760px) {
+  .interview-points ul { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .interview-points li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 10px;
+    min-width: 0;
+    width: 100%;
+  }
+  .interview-points .point-copy {
+    min-width: 0;
+    width: 100%;
+    text-wrap: wrap;
+  }
+  .feature-section > .reading-copy { text-wrap: wrap; }
+}
