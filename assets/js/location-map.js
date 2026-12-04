@@ -5,6 +5,43 @@
   let started = false;
   let map;
   let timer;
+  const placeName = "그린섬미술학원 부산화명캠퍼스";
+  const webMapUrl = "https://map.naver.com/p/search/" + encodeURIComponent("그린섬미술학원 화명");
+  const appMapUrl = "nmap://place?lat=35.235409047745&lng=129.01077084495&name=" +
+    encodeURIComponent(placeName) + "&appname=" + encodeURIComponent("https://hmgreensum.github.io/hmgreensum/");
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  let cancelAppFallback = () => {};
+
+  function openNaverMap() {
+    cancelAppFallback();
+    if (isAndroid) {
+      window.location.assign(appMapUrl.replace("nmap://", "intent://") +
+        "#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;" +
+        "package=com.nhn.android.nmap;S.browser_fallback_url=" + encodeURIComponent(webMapUrl) + ";end");
+    } else if (isIOS) {
+      // Cancel the web fallback as soon as the user leaves for the map app.
+      const cleanup = () => {
+        clearTimeout(fallbackTimer);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        window.removeEventListener("pagehide", cleanup);
+      };
+      const onVisibilityChange = () => {
+        if (document.hidden) cleanup();
+      };
+      const fallbackTimer = setTimeout(() => {
+        cleanup();
+        if (!document.hidden) window.location.assign(webMapUrl);
+      }, 1800);
+      cancelAppFallback = cleanup;
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      window.addEventListener("pagehide", cleanup, { once: true });
+      window.location.assign(appMapUrl);
+    } else {
+      window.open(webMapUrl, "_blank", "noopener,noreferrer");
+    }
+  }
 
   function showError() {
     clearTimeout(timer);
@@ -29,9 +66,24 @@
         draggable: !matchMedia("(pointer: coarse)").matches,
         pinchZoom: true,
       });
-      new maps.Marker({ map, position, title: "그린섬미술학원 부산화명캠퍼스" });
+      const marker = new maps.Marker({ map, position, title: placeName, clickable: true });
+      maps.Event.addListener(marker, "click", openNaverMap);
+      const placeLink = document.createElement("a");
+      placeLink.className = "map-place-label map-place-link";
+      placeLink.href = webMapUrl;
+      placeLink.target = "_blank";
+      placeLink.rel = "noopener noreferrer";
+      placeLink.setAttribute("aria-label", placeName + " 네이버 지도에서 보기");
+      placeLink.innerHTML = "<strong>그린섬미술학원 부산화명캠퍼스</strong><br>범서미라클 10층 1002호";
+      placeLink.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (isAndroid || isIOS) {
+          event.preventDefault();
+          openNaverMap();
+        }
+      });
       const info = new maps.InfoWindow({
-        content: '<div class="map-place-label"><strong>그린섬미술학원 부산화명캠퍼스</strong><br>범서미라클 10층 1002호</div>',
+        content: placeLink,
         borderWidth: 1,
         borderColor: "#ddd",
         backgroundColor: "#fff",

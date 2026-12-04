@@ -2826,3 +2826,7 @@ img { -webkit-user-select: none; user-select: none; }
 .map-status[hidden] { display: none; }
 .map-place-label { padding: 12px 16px; color: #222; font-size: 13px; line-height: 1.6; text-align: center; }
 .map-place-label strong { color: #d81f27; }
+
+.map-place-link { display: block; text-decoration: none; cursor: pointer; }
+.map-place-link:hover strong { text-decoration: underline; }
+.map-place-link:focus-visible { outline: 2px solid #d81f27; outline-offset: -3px; }
