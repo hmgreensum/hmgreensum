@@ -1020,7 +1020,7 @@ figcaption {
 .location-map {
   min-width: 0;
 }
-.google-map {
+.naver-map {
   display: block;
   width: 100%;
   height: 360px;
@@ -1716,7 +1716,7 @@ footer .brand span {
   .location-links .button {
     font-size: 13px;
   }
-  .google-map {
+  .naver-map {
     height: 300px;
   }
   .questions {
@@ -2819,3 +2819,10 @@ img { -webkit-user-select: none; user-select: none; }
 .system-banner > p:last-child br { display: initial; }
 .venn > div { font-weight: 700; }
 #faculty .photo-pair figure > img { object-fit: contain; }
+
+/* The map keeps its original responsive footprint and does not consume page wheel scrolling. */
+.naver-map-shell { position: relative; overflow: hidden; border-radius: 12px; }
+.map-status { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: #f4f4f4; color: #555; font-size: 16px; line-height: 1.7; text-align: center; }
+.map-status[hidden] { display: none; }
+.map-place-label { padding: 12px 16px; color: #222; font-size: 13px; line-height: 1.6; text-align: center; }
+.map-place-label strong { color: #d81f27; }
