@@ -1,0 +1,40 @@
+/* Local draft: related links below the location section. */
+.campus-links { margin-top: 76px; padding-top: 48px; border-top: 1px solid #ddd; }
+.campus-links-heading { margin-bottom: 30px; }
+.campus-links-heading h3 { margin: 0 0 8px; font-size: 32px; font-weight: 750; line-height: 1.4; letter-spacing: -1px; }
+.campus-links-heading p { margin: 0; font-size: 18px; color: var(--muted); line-height: 1.75; word-break: keep-all; }
+.campus-links-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.campus-link-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px 24px 24px; background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.campus-link-card:hover { transform: translateY(-5px); border-color: var(--red); box-shadow: 0 12px 28px #1414140a; }
+.campus-link-card:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.campus-link-category { color: var(--red); font-size: 14px; font-weight: 700; letter-spacing: -.2px; margin-bottom: 8px; }
+.campus-link-card h4 { margin: 0 0 16px; font-size: 22px; font-weight: 750; line-height: 1.45; letter-spacing: -.6px; word-break: keep-all; }
+.campus-link-card h4 span { display: block; }
+.campus-link-card p { margin: 0 0 28px; font-size: 16px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
+.campus-link-cta { align-self: stretch; margin-top: auto; padding-top: 17px; border-top: 1px solid #eee; color: var(--red); font-size: 16px; font-weight: 700; }
+.campus-link-card:hover .campus-link-cta { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 761px) and (max-width: 1100px) {
+ .campus-links-grid { gap: 12px; }
+ .campus-link-card { padding: 24px 16px 20px; }
+ .campus-link-card h4 { font-size: 19px; }
+ .campus-link-card p { font-size: 16px; }
+}
+@media (max-width: 760px) {
+ .campus-links { margin-top: 52px; padding-top: 32px; }
+ .campus-links-heading { margin-bottom: 24px; }
+ .campus-links-heading h3 { font-size: 27px; }
+ .campus-links-heading p { font-size: 17px; }
+ .campus-links-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+ .campus-link-card { padding: 22px 22px 19px; border-radius: 12px; }
+ .campus-link-category { font-size: 14px; margin-bottom: 7px; }
+ .campus-link-card h4 { font-size: 20px; letter-spacing: -.5px; margin-bottom: 10px; }
+ .campus-link-card h4 span { display: inline; }
+ .campus-link-card p { font-size: 16px; margin-bottom: 18px; }
+ .campus-link-card p br { display: none; }
+ .campus-link-cta { font-size: 16px; padding-top: 14px; }
+}
+@media (max-width: 360px) {
+ .campus-link-card { padding-inline: 18px; }
+ .campus-link-card h4 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .campus-link-card { transition: none; } .campus-link-card:hover { transform: none; } }
