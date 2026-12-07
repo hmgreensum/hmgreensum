@@ -2,6 +2,7 @@
   const container = document.getElementById("naver-map");
   const status = document.getElementById("naver-map-status");
   if (!container || !status) return;
+  const shell = container.closest(".naver-map-shell") || container;
   let started = false;
   let map;
   let timer;
@@ -92,13 +93,15 @@
       });
       info.open(map, position);
       status.hidden = true;
+      // The SDK writes pixel dimensions to the map container. Observe the
+      // responsive shell so those inline sizes follow viewport changes.
       new ResizeObserver(() => {
-        const { width, height } = container.getBoundingClientRect();
+        const { width, height } = shell.getBoundingClientRect();
         if (width && height) {
           map.setSize(new maps.Size(width, height));
           map.setCenter(position);
         }
-      }).observe(container);
+      }).observe(shell);
     } catch (error) {
       showError();
       console.error("Naver map initialization failed", error);
