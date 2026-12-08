@@ -1,9 +1,9 @@
-/* Local draft: related links below the location section. */
+/* Related links below the location section. */
 .campus-links { margin-top: 76px; padding-top: 48px; border-top: 1px solid #ddd; }
 .campus-links-heading { margin-bottom: 30px; }
 .campus-links-heading h3 { margin: 0 0 8px; font-size: 32px; font-weight: 750; line-height: 1.4; letter-spacing: -1px; }
 .campus-links-heading p { margin: 0; font-size: 18px; color: var(--muted); line-height: 1.75; word-break: keep-all; }
-.campus-links-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.campus-links-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
 .campus-link-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 28px 24px 24px; background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
 .campus-link-card:hover { transform: translateY(-5px); border-color: var(--red); box-shadow: 0 12px 28px #1414140a; }
 .campus-link-card:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
@@ -13,8 +13,12 @@
 .campus-link-card p { margin: 0 0 28px; font-size: 16px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
 .campus-link-cta { align-self: stretch; margin-top: auto; padding-top: 17px; border-top: 1px solid #eee; color: var(--red); font-size: 16px; font-weight: 700; }
 .campus-link-card:hover .campus-link-cta { text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 761px) and (max-width: 1100px) {
- .campus-links-grid { gap: 12px; }
+@media (min-width: 1280px) and (max-width: 1350px) {
+ .campus-link-card { padding-inline: 16px; }
+ .campus-link-card h4 { font-size: 20px; }
+}
+@media (min-width: 761px) and (max-width: 1279px) {
+ .campus-links-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
  .campus-link-card { padding: 24px 16px 20px; }
  .campus-link-card h4 { font-size: 19px; }
  .campus-link-card p { font-size: 16px; }
