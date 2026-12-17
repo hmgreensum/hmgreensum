@@ -42,3 +42,152 @@
  .campus-link-card h4 { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .campus-link-card { transition: none; } .campus-link-card:hover { transform: none; } }
+
+.quick-channels {
+  padding: 16px 12px;
+  background: #fff;
+}
+.quick-channels-inner {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 20px;
+  background: #f5f5f5;
+}
+.quick-channels a {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--ink);
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.quick-channels a:hover,
+.quick-channels a:focus-visible {
+  background: #fff;
+  color: var(--red);
+}
+.quick-channels a > span {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 30px;
+}
+.quick-channels img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.quick-channels img[src$="naver.png"],
+.quick-channels img[src$="anisum-logo.png"] {
+  width: 70px;
+  height: auto;
+}
+.quick-channels .quick-greensum {
+  display: block;
+  width: 34px;
+  overflow: hidden;
+  position: relative;
+}
+.quick-channels .quick-greensum img {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  max-width: none;
+  width: 225px;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .quick-channels-inner { max-width: 520px; padding: 8px; }
+  .quick-channels a {
+    flex: 0 0 calc((100% - 8px) / 3);
+    min-width: 0;
+    padding-inline: 2px;
+    font-size: 18px;
+  }
+}
+
+/* Keep the channels inside the photo and reserve room for the fixed notice below. */
+.hero.hero-with-channels {
+  flex-direction: column;
+  min-height: 100svh;
+  padding-bottom: 24px;
+  gap: clamp(28px, 5vh, 56px);
+}
+.hero-with-channels .hero-inner {
+  margin-block: auto;
+  position: relative;
+  top: clamp(-48px, -5svh, -16px);
+}
+.hero-with-channels .quick-channels {
+  width: min(100%, 1024px);
+  padding-block: 0;
+  background: transparent;
+}
+.hero-with-channels .quick-channels-inner {
+  gap: 0;
+  background: transparent;
+}
+/* Keep channel labels readable across the lower part of the photo. */
+.hero.hero-with-channels::after {
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 72%), transparent 40%),
+    linear-gradient(90deg, #000b, #0005);
+}
+.hero-with-channels .quick-channels a {
+  position: relative;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+}
+.hero-with-channels .quick-channels a + a::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  height: 24px;
+  transform: translateY(-50%);
+  inset-inline-start: 0;
+  border-inline-start: 1px solid rgb(255 255 255 / 50%);
+  pointer-events: none;
+}
+.hero-with-channels .quick-channels a:hover,
+.hero-with-channels .quick-channels a:focus-visible {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .hero-with-channels .quick-channels-inner { row-gap: 10px; }
+  .hero-with-channels .quick-channels a:nth-child(4)::before { content: none; }
+}
+.notice.notice-on-scroll {
+  transition: transform 320ms ease, visibility 0s;
+}
+.notice.notice-on-scroll[inert] {
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 320ms ease, visibility 0s 320ms;
+}
+@media (max-width: 760px) {
+  .hero.hero-with-channels { padding-top: 108px; gap: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice.notice-on-scroll,
+  .notice.notice-on-scroll[inert] { transition: none; }
+}
+
+.hero-with-channels .quick-channels img[src$="anisum-logo.png"] {
+  filter: brightness(0) invert(1);
+  width: 76px;
+}
