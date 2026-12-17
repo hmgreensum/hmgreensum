@@ -168,7 +168,17 @@
   color: #fff;
 }
 @media (max-width: 760px) {
-  .hero-with-channels .quick-channels-inner { row-gap: 10px; }
+  .hero-with-channels .quick-channels-inner {
+    row-gap: 10px;
+    column-gap: 14px;
+    padding-inline: 2px;
+  }
+  .hero-with-channels .quick-channels a {
+    flex-basis: calc((100% - 28px) / 3);
+  }
+  .hero-with-channels .quick-channels a + a::before {
+    inset-inline-start: -7px;
+  }
   .hero-with-channels .quick-channels a:nth-child(4)::before { content: none; }
 }
 .notice.notice-on-scroll {
