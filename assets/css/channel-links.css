@@ -233,3 +233,17 @@
     background: rgb(20 20 20 / 55%);
   }
 }
+
+.hero-with-channels .quick-channels a > .quick-channel-label {
+  display: inline;
+  width: auto;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .quick-channels a:has(.quick-channel-label) { padding-inline: 2px; }
+  .quick-channel-label {
+    font-size: clamp(13px, 4vw, 18px);
+    white-space: nowrap;
+  }
+}
