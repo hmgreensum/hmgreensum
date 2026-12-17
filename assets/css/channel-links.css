@@ -220,5 +220,5 @@
 }
 .hero-with-channels .quick-channels a:focus-visible { outline-color: #fff; }
 @media (max-width: 760px) {
-  .hero-with-channels .quick-channels a { flex-basis: calc((100% - 12px) / 2); }
+  .hero-with-channels .quick-channels a { flex-basis: calc((100% - 24px) / 3); }
 }
