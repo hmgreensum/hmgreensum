@@ -180,7 +180,9 @@
   transition: transform 320ms ease, visibility 0s 320ms;
 }
 @media (max-width: 760px) {
-  .hero.hero-with-channels { padding-top: 108px; gap: 30px; }
+  .hero.hero-with-channels { padding-top: calc(var(--header-height) + 36px); gap: 30px; }
+  .hero-with-channels .hero-inner { top: auto; }
+  .hero-with-channels .quick-channels a { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   .notice.notice-on-scroll,
