@@ -203,3 +203,22 @@
   filter: brightness(0) invert(1);
   width: 76px;
 }
+
+/* Give each hero shortcut its own visible touch target. */
+.hero-with-channels .quick-channels-inner { gap: 12px; }
+.hero-with-channels .quick-channels a {
+  padding: 10px 8px;
+  border: 1px solid rgb(255 255 255 / 46%);
+  background: rgb(20 20 20 / 42%);
+}
+.hero-with-channels .quick-channels a + a::before { content: none; }
+.hero-with-channels .quick-channels a:hover,
+.hero-with-channels .quick-channels a:focus-visible,
+.hero-with-channels .quick-channels a:active {
+  border-color: #fff;
+  background: rgb(20 20 20 / 72%);
+}
+.hero-with-channels .quick-channels a:focus-visible { outline-color: #fff; }
+@media (max-width: 760px) {
+  .hero-with-channels .quick-channels a { flex-basis: calc((100% - 12px) / 2); }
+}
